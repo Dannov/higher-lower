@@ -1,12 +1,12 @@
-import { main_game } from "./game.ts"
-import { main_menu } from "./questions.ts"
+import { mainGame } from "./higher_lower/game.ts"
+import { mainMenu } from "./higher_lower/questions.ts"
 //import { text, wallet } from "../money/wallet.ts"
 
 async function main() {
     while (true) {
-        let answer: string | undefined = await main_menu()
+        let answer: string | undefined = await mainMenu()
         if (answer === "play") {
-            main_game()
+            mainGame()
         } else if (answer === "add funds") {
             console.log("in mid development, please be patient")
         } else if(answer === "show balance"){

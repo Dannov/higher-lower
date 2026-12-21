@@ -27,7 +27,7 @@ export class Card {
         this.rank = rank
         this.value = card_value[rank]
     }
-    print_card():string {
+    printCard():string {
         return `╔═════════╗
 ║ ${this.rank.padEnd(2)}      ║
 ║         ║
@@ -38,7 +38,7 @@ export class Card {
     }
 }
 
-export function give_card_suit(): string {
+export function giveCardSuit(): string {
     let suit = sample(suits)
     if (suit === undefined) {
         throw new Error("list of suits not found")
@@ -46,7 +46,7 @@ export function give_card_suit(): string {
     return suit
 }
 
-export function give_card_rank(): string{
+export function giveCardRank(): string{
     let card: string | undefined = sample(Object.keys(card_value))
     if (card === undefined) {
         throw new Error("dictionary of cards not found")

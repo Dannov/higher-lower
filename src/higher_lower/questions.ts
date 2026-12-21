@@ -3,7 +3,7 @@ import {select} from "@inquirer/prompts";
 
 export const input = promptSync()
 
-export function question_continue (){
+export function questionContinue (){
     while ( true ) {
         let answer: string = input("Continue?: ").toLowerCase().trim()
         if (answer == "yes" || answer === "y") {
@@ -14,7 +14,7 @@ export function question_continue (){
     }
 }
 
-export function question_higher_lower () {
+export function questionHigherLower () {
     while ( true ) {
         let answer: string = input("Higher or Lower?: ").toLowerCase().trim()
         if (answer == "higher" || answer === "h") {
@@ -25,7 +25,7 @@ export function question_higher_lower () {
     }
 }
 
-export async function main_menu () {
+export async function mainMenu () {
     let answer = await select({
         message: "Welcome to Higher Lower\nchoose one option:",
         choices: [

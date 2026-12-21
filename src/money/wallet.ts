@@ -4,7 +4,7 @@ import { input } from "../higher_lower/questions.ts"
 export const text = readFileSync("../money/wallet.json", "utf8");
 export const wallet = JSON.parse(text)
 
-function check_bet(bet: number) {
+function checkBet(bet: number) {
     if (bet < 1) {
         console.log("bet is less than 1")
         return false
@@ -19,7 +19,7 @@ function check_bet(bet: number) {
     }
 }
 
-function check_bet_with_wallet(user_bet: number){
+function checkBetWithWallet(user_bet: number){
     if (user_bet > wallet.balance){
         console.log("bet is bigger than current balance")
         return false
@@ -32,19 +32,18 @@ function check_bet_with_wallet(user_bet: number){
     }
 }
 
-export function ask_bet() {
+export function askBet() {
     while (true) {
         console.log("how much money would you like to bet?" + "\n" + `current money - > ${wallet.balance}`)
         let bet = Number(input(": "))
-        if (check_bet(bet)) {
-            if (check_bet_with_wallet(bet)) {
+        if (checkBet(bet)) {
+            if (checkBetWithWallet(bet)) {
                 return bet
             }
         }
     }
 }
 
-ask_bet()
 
 // export function bet_double(){
 //     return
